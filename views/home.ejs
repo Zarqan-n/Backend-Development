@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: darkslategray;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background-color: darkseagreen;
+        color: darkslategray;
+      }
+
+      header h1 {
+        font-size: 28px;
+        letter-spacing: 1px;
+      }
+
+      header a {
+        color: darkslategray;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 10px 15px;
+        border-radius: 5px;
+        background-color: rgba(255, 255, 255, 0.2);
+        transition: background 0.3s;
+      }
+
+      header a:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+      }
+
+      .cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 40px;
+      }
+
+      .cards {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .cards:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .cards img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+
+      .cards-content {
+        padding: 15px 20px;
+      }
+
+      .cards-content h3 {
+        font-size: 20px;
+        margin-bottom: 8px;
+        color: #333;
+      }
+
+      .cards-content p {
+        font-size: 14px;
+        margin-bottom: 5px;
+        color: #555;
+      }
+
+      /* Form Styling */
+      .box {
+        max-width: 400px;
+        margin: 30px auto;
+        padding: 25px;
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .box input,
+      .box button {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+      }
+
+      .box button {
+        background-color: #4caf50;
+        border: none;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .box button:hover {
+        background-color: #45a049;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .cards-container {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Airbnb</h1>
+      <a href="/contact">Add Homes</a>
+    </header>
+
+    <div class="cards-container">
+      <% udata.forEach(elem => { %>
+        <div class="cards">
+          <img src="<%= elem.img %>" alt="<%= elem.username %>">
+          <div class="cards-content">
+            <h3><%= elem.username %></h3>
+            <p>Address: <%= elem.Address %></p>
+            <p>House: <%= elem.housename %></p>
+            <p>Contact: <%= elem.contact %></p>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </body>
+</html>

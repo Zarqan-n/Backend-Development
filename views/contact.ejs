@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Home</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: darkslategrey;
+      color: white;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Navigation Header - keep it same as requested */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background-color: darkseagreen;
+      color: darkslategray;
+      width: 100%;
+      margin-bottom: 100px;
+    }
+
+    header h1 {
+      font-size: 24px;
+    }
+
+    header a {
+      color: darkslategray;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    header a:hover {
+      background-color: rgba(0,0,0,0.1);
+    }
+
+    /* Form Styling */
+    form.box {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 30px 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    form.box input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid darkseagreen;
+      background-color: rgba(255,255,255,0.9);
+      color: #333;
+      font-size: 14px;
+    }
+
+    form.box input::placeholder {
+      color: #666;
+    }
+
+    form.box button {
+      padding: 10px 20px;
+      border-radius: 5px;
+      border: none;
+      background-color: darkseagreen;
+      color: darkslategray;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    form.box button:hover {
+      background-color: #3fa46a;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 10px;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 15px;
+      }
+
+      form.box {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Airbnb</h1>
+    <a href="/">Home</a>
+  </header>
+
+  <form class="box" action="/contact" method="post">
+    <input type="text" placeholder="Enter your Name" name="username" required>
+    <input type="text" placeholder="Enter Address" name="Address" required>
+    <input type="text" placeholder="Enter House name" name="housename" required>
+    <input type="number" placeholder="Enter contact" name="contact" required>
+    <input type="url" placeholder="Enter image URL" name="img" required>
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
